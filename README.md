@@ -2,6 +2,16 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
+## Run locally
+
+```bash
+npm install
+npm start
+```
+
+The app runs at `http://localhost:5173` by default. API requests use
+`http://localhost:8080` in development unless `VITE_API_URL` is set.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)

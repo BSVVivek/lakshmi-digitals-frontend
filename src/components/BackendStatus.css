@@ -1,6 +1,8 @@
 .backend-status-panel {
   display: inline-flex;
   align-items: center;
+  width: 305px;
+  min-width: 305px;
   gap: 9px;
 }
 
@@ -13,6 +15,16 @@
   font-size: 9px;
   font-weight: 650;
   white-space: nowrap;
+}
+
+.backend-status-item {
+  width: 108px;
+  min-width: 108px;
+}
+
+.database-status-item {
+  width: 188px;
+  min-width: 188px;
 }
 
 .backend-status-dot {
@@ -73,6 +85,8 @@
 
 @media (max-width: 680px) {
   .backend-status-panel {
+    width: 188px;
+    min-width: 188px;
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: 6px;
@@ -80,6 +94,8 @@
 
   .backend-status-item,
   .database-status-item {
+    width: auto;
+    min-width: 0;
     font-size: 8px;
   }
 }

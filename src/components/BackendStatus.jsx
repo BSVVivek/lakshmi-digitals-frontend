@@ -127,7 +127,7 @@ export default function BackendStatus({ onBackendLive }) {
                 title={backendLabels[backendState]}
             >
                 <span className="backend-status-dot" aria-hidden="true" />
-                {backendState !== 'live' && <span>{backendLabels[backendState]}</span>}
+                <span>{backendLabels[backendState]}</span>
             </div>
 
             <div
@@ -147,7 +147,7 @@ export default function BackendStatus({ onBackendLive }) {
                     <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3" />
                     <path d="M3 17.5c0 1.66 4.03 3 9 3s9-1.34 9-3" />
                 </svg>
-                {databaseState !== 'connected' && <span>{databaseLabels[databaseState]}</span>}
+                <span>{databaseLabels[databaseState]}</span>
             </div>
         </div>
     );

@@ -239,73 +239,78 @@ function App() {
 
                 </nav>
 
-                {/* Theme toggle */}
-
-                <button
-                    type="button"
-                    className={`theme-toggle${
-                        isThemeRippling ? ' is-rippling' : ''
-                    }`}
-                    onClick={() => {
-
-                        setIsThemeRippling(true);
-
-                        setDarkMode((isDark) => !isDark);
-
-                        window.setTimeout(
-                            () => setIsThemeRippling(false),
-                            720
-                        );
-                    }}
-                    aria-label={`Switch to ${
-                        darkMode ? 'light' : 'dark'
-                    } mode`}
-                    title={`Switch to ${
-                        darkMode ? 'light' : 'dark'
-                    } mode`}
-                >
-
-                    <span aria-hidden="true">
-                        {darkMode ? '☼' : '☾'}
-                    </span>
-
-                    <span className="theme-label">
-                        {darkMode ? 'Light' : 'Dark'}
-                    </span>
-
-                </button>
-
-                {/* Admin controls */}
-
-                <div className="access-controls">
-
-                    <span
-                        className={`view-badge${
-                            isAdmin ? ' admin' : ''
-                        }`}
-                    >
-                        {isAdmin ? 'Admin View' : 'Customer View'}
-                    </span>
+                <div className="header-actions">
+                    {/* Theme toggle */}
 
                     <button
                         type="button"
-                        className="admin-toggle"
-                        onClick={handleAdminMode}
+                        className={`theme-toggle${
+                            isThemeRippling ? ' is-rippling' : ''
+                        }`}
+                        onClick={() => {
+
+                            setIsThemeRippling(true);
+
+                            setDarkMode((isDark) => !isDark);
+
+                            window.setTimeout(
+                                () => setIsThemeRippling(false),
+                                720
+                            );
+                        }}
+                        aria-label={`Switch to ${
+                            darkMode ? 'light' : 'dark'
+                        } mode`}
+                        title={`Switch to ${
+                            darkMode ? 'light' : 'dark'
+                        } mode`}
                     >
-                        {isAdmin ? 'Exit Admin' : 'Admin Login'}
+
+                        <span aria-hidden="true">
+                            {darkMode ? '☼' : '☾'}
+                        </span>
+
+                        <span className="theme-label">
+                            {darkMode ? 'Light' : 'Dark'}
+                        </span>
+
                     </button>
 
-                    <BackendStatus onBackendLive={setHasBackendBeenLive} />
+                    {/* Admin controls */}
 
+                    <div className="access-controls">
+
+                        <span
+                            className={`view-badge${
+                                isAdmin ? ' admin' : ''
+                            }`}
+                        >
+                            {isAdmin ? 'Admin View' : 'Customer View'}
+                        </span>
+
+                        <button
+                            type="button"
+                            className="admin-toggle"
+                            onClick={handleAdminMode}
+                        >
+                            {isAdmin ? 'Exit Admin' : 'Admin Login'}
+                        </button>
+
+                        <BackendStatus onBackendLive={setHasBackendBeenLive} />
+
+                    </div>
                 </div>
 
-                {!hasBackendBeenLive && (
-                    <div className="startup-notice" role="status">
-                        <span className="startup-notice-text">
-                            The app may take a little while to start. Please wait for the green status light before proceeding with your booking.
-                        </span>
-                    </div>
-                )}
+                <div
+                    className={`startup-notice${
+                        hasBackendBeenLive ? ' is-live' : ''
+                    }`}
+                    role="status"
+                >
+                    <span className="startup-notice-text">
+                        The app may take a little while to start. Please wait for the green status light before proceeding with your booking.
+                    </span>
+                </div>
 
             </header>
 
